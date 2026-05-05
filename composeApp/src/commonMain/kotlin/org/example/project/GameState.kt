@@ -33,6 +33,14 @@ fun GameState.updateGame(
         y = (left.y + playerInput).coerceIn(0f, 600f - left.height)
     )
 
+    val newRight = right.copy(
+        y = when {
+            ball.y > right.y -> right.y + 8f
+            ball.y < right.y -> right.y - 8f
+            else -> right.y
+        }
+    )
+
     // Двигаем шарик
     val newBall = ball.copy(
         x = ball.x + ball.vx,
@@ -51,16 +59,18 @@ fun GameState.updateGame(
     // Гол — шарик вышел за левую или правую границу
     val afterGoal = when {
         bouncedBall.x < 0f -> copy(
-            ball = ball.copy(x = 300f, y = 300f, vx = 6f, vy = 4f),
+            ball = ball.copy(x = 300f, y = 300f, vx = 6f, vy = 10f),
             left = newLeft,
+            right = newRight,
             rightScore = rightScore + 1
         )
         bouncedBall.x > 600f -> copy(
-            ball = ball.copy(x = 300f, y = 300f, vx = -6f, vy = 4f),
+            ball = ball.copy(x = 300f, y = 300f, vx = -6f, vy = 10f),
             left = newLeft,
+            right = newRight,
             leftScore = leftScore + 1
         )
-        else -> copy(ball = bouncedBall, left = newLeft)
+        else -> copy(ball = bouncedBall, left = newLeft, right = newRight)
     }
 
     // Коллизия с ракетками

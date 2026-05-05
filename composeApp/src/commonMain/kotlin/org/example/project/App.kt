@@ -46,7 +46,7 @@ fun App(
             var state by remember {
                 mutableStateOf(
                     GameState(
-                        ball = Ball(300f, 300f, -6f, -1f),
+                        ball = Ball(300f, 300f, -6f, -10f),
                         left = Paddle(300f),
                         right = Paddle(300f)
                     )

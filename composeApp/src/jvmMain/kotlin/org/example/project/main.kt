@@ -15,8 +15,8 @@ fun main() = application {
     val keysPressed = remember { mutableStateSetOf<Key>() }
     val playerInput = remember { derivedStateOf {
         when {
-            Key.DirectionUp in keysPressed -> -5f
-            Key.DirectionDown in keysPressed -> 5f
+            Key.DirectionUp in keysPressed -> -10f
+            Key.DirectionDown in keysPressed -> 10f
             else -> 0f
         }
     }}
